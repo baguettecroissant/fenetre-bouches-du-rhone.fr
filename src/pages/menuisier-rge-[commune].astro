@@ -1,0 +1,462 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import StepsForm from '../components/StepsForm.astro';
+import CityMap from '../components/CityMap.astro';
+import communes from '../data/communes.json';
+import { generateCommuneContent, getDynamicPrices } from '../lib/contentEngine';
+import { getSmartNearbyCommunes } from '../lib/geoLinks';
+import config from '../data/config.json';
+
+export async function getStaticPaths() {
+  return communes.map((commune) => ({
+    params: { commune: commune.slug },
+    props: { commune }
+  }));
+}
+
+const { commune } = Astro.props;
+
+// Generate spun localized content focused on RGE menuisiers
+const content = generateCommuneContent(commune, 'rge');
+const prices = getDynamicPrices(commune);
+const nearbyCommunes = getSmartNearbyCommunes(commune.slug, communes, 6, 2);
+
+const title = `Menuisier RGE à ${commune.nom} (${commune.codePostal}) — Pose Fenêtres & Devis 2026`;
+const description = `Besoin d'un menuisier RGE certifié à ${commune.nom} pour installer vos fenêtres ? Obtenez 3 devis gratuits, estimez vos aides nationales et profitez de la TVA à 5,5%.`;
+
+const breadcrumbItems = [
+  { label: "Accueil", href: "/" },
+  { label: "Villes (13)", href: "/communes/" },
+  { label: `Menuisier RGE ${commune.nom}` }
+];
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup 
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+    faqItems={content.faqItems}
+    breadcrumbItems={breadcrumbItems}
+    communeName={commune.nom}
+  />
+
+  <Breadcrumb items={breadcrumbItems} />
+
+  <!-- Localized Hero Section -->
+  <section class="city-hero" style="background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%); color: white; padding: 60px 0 80px; position: relative; overflow: hidden; border-bottom: 5px solid var(--secondary);">
+    <div class="waves-pattern"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="hero-columns" style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;">
+        
+        <!-- Left Text Column -->
+        <div class="hero-left">
+          <div class="aides-badge-shimmer" style="display: inline-block; background: linear-gradient(135deg, var(--secondary) 0%, #ea580c 100%); color: white; font-weight: 800; font-size: 11px; padding: 6px 14px; border-radius: 50px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3); position: relative; overflow: hidden;">
+            🛡️ Menuisiers certifiés RGE Qualibat
+          </div>
+          
+          <h1 style="font-family: var(--font-heading); font-size: 38px; font-weight: 950; line-height: 1.25; margin-bottom: 20px; color: white;">
+            Menuisier RGE à <span style="color: var(--secondary);">{commune.nom}</span> ({commune.codePostal})
+          </h1>
+          
+          <p style="font-size: 17px; line-height: 1.6; color: var(--primary-light); margin-bottom: 25px;">
+            {content.introParagraph}
+          </p>
+
+          <div class="key-features-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14.5px;">
+              <span style="color: var(--secondary); font-size: 18px;">✓</span> Artisans labellisés RGE
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14.5px;">
+              <span style="color: var(--secondary); font-size: 18px;">✓</span> Aides ANAH &amp; CEE déduites
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14.5px;">
+              <span style="color: var(--secondary); font-size: 18px;">✓</span> TVA réduite à 5,5% active
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14.5px;">
+              <span style="color: var(--secondary); font-size: 18px;">✓</span> Devis Gratuits sous 48h
+            </div>
+          </div>
+
+          <div class="local-fact-card" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); padding: 20px; border-radius: var(--radius-md); backdrop-filter: blur(10px);">
+            <h4 style="margin: 0 0 8px; font-size: 14px; font-family: var(--font-heading); text-transform: uppercase; color: var(--secondary); font-weight: 800;">Réseau local RGE</h4>
+            <p style="margin: 0; font-size: 13.5px; color: var(--primary-light); line-height: 1.5;">
+              La commune de {commune.nom} dispose d'environ {commune.menuisiersRGE} menuisiers et professionnels de la fermeture qualifiés RGE (Reconnu Garant de l'Environnement) à proximité directe, facilitant une intervention réactive et sans surcoût de déplacement.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Form Column -->
+        <div class="hero-right">
+          <div id="devis-form-container" style="background: var(--card-bg); border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-lg); overflow: hidden;">
+            <div style="background: var(--primary); padding: 20px 30px; text-align: center; border-bottom: 2px solid var(--border-color);">
+              <h3 style="margin: 0; color: white; font-family: var(--font-heading); font-size: 18px; font-weight: 800;">Contacter un menuisier RGE à {commune.nom}</h3>
+              <p style="margin: 5px 0 0; color: var(--primary-light); font-size: 13px;">Réponse en 2 minutes - Gratuit &amp; RGE</p>
+            </div>
+            <div style="padding: 25px 30px;">
+              <StepsForm initialZip={commune.codePostal} initialCommune={commune.nom} />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Localized Detail Content Section -->
+  <section class="city-details" style="padding: 60px 0 80px; background-color: var(--bg);">
+    <div class="container">
+      <div class="two-column-layout" style="display: grid; grid-template-columns: 2.3fr 1fr; gap: 40px; align-items: start;">
+        
+        <!-- Main spun content card -->
+        <div class="city-main-content rich-text" style="background: var(--card-bg); padding: 45px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-sm);">
+          
+          <h2 style="font-family: var(--font-heading); font-size: 26px; font-weight: 850; color: var(--primary); margin-top: 0; margin-bottom: 20px;">
+            Pourquoi faire appel à un poseur qualifié RGE à {commune.nom} (13) ?
+          </h2>
+          <p>
+            La mention RGE (Reconnu Garant de l'Environnement) atteste que l'artisan dispose des compétences techniques requises pour installer vos nouvelles fenêtres double vitrage ou baies vitrées de manière à garantir l'absence de ponts thermiques. {content.anecdotePatrimoine}
+          </p>
+          <p>
+            En outre, **le recours à un menuisier RGE à {commune.nom} est une condition sine qua non** pour bénéficier des aides d'État : subventions nationales MaPrimeRénov' de l'ANAH, certificats d'économies d'énergie (primes CEE), ou encore l'éco-prêt à taux zéro (éco-PTZ).
+          </p>
+          
+          <blockquote style="border-left: 4px solid var(--secondary); background: var(--primary-light); padding: 20px; margin: 25px 0; border-radius: var(--radius-sm); font-style: italic; color: var(--primary); font-size: 14.5px; line-height: 1.5;">
+            {content.expertTip}
+          </blockquote>
+
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 35px; margin-bottom: 15px;">
+            Comment vérifier la certification RGE d'un menuisier à {commune.nom}
+          </h2>
+          <p>Avant de signer un devis de remplacement de fenêtres à {commune.nom}, vous devez impérativement vérifier que l'artisan est bien certifié RGE (Reconnu Garant de l'Environnement). Voici la procédure recommandée en 4 points :</p>
+          <div style="display: grid; grid-template-columns: 1fr; gap: 14px; margin: 20px 0;">
+            <div style="display: flex; gap: 15px; padding: 16px 20px; background: white; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color);">
+              <div style="min-width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: var(--font-heading);">1</div>
+              <div>
+                <strong style="color: var(--primary); font-family: var(--font-heading); font-size: 14.5px;">Consultez l'annuaire officiel Qualibat / FAIRE</strong>
+                <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-muted); line-height: 1.4;">Rendez-vous sur qualibat.com ou faire.gouv.fr et saisissez le numéro SIRET de l'entreprise. La fiche affiche la certification, sa date de validité et les qualifications détenues.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 15px; padding: 16px 20px; background: white; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color);">
+              <div style="min-width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: var(--font-heading);">2</div>
+              <div>
+                <strong style="color: var(--primary); font-family: var(--font-heading); font-size: 14.5px;">Exigez une copie du certificat à jour</strong>
+                <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-muted); line-height: 1.4;">Demandez au menuisier de {commune.nom} un scan de son certificat Qualibat RGE en cours de validité. Celui-ci mentionne l'activité certifiée (« pose de menuiseries ») et la date d'expiration.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 15px; padding: 16px 20px; background: white; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color);">
+              <div style="min-width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: var(--font-heading);">3</div>
+              <div>
+                <strong style="color: var(--primary); font-family: var(--font-heading); font-size: 14.5px;">Vérifiez l'assurance décennale</strong>
+                <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-muted); line-height: 1.4;">L'attestation d'assurance responsabilité civile décennale doit couvrir l'activité de « pose de menuiseries extérieures ». Sans cette garantie, aucun recours n'est possible en cas de malfaçon pendant 10 ans.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 15px; padding: 16px 20px; background: white; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color);">
+              <div style="min-width: 40px; height: 40px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: var(--font-heading);">✓</div>
+              <div>
+                <strong style="color: var(--primary); font-family: var(--font-heading); font-size: 14.5px;">Validez la mention RGE sur le devis</strong>
+                <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-muted); line-height: 1.4;">Le devis doit obligatoirement mentionner le numéro de certification RGE, le nom de l'organisme certificateur et les références de l'assurance décennale. C'est une condition sine qua non pour débloquer MaPrimeRénov'.</p>
+              </div>
+            </div>
+          </div>
+
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 40px; margin-bottom: 15px;">
+            Les qualifications RGE exigées pour la pose de fenêtres à {commune.nom}
+          </h2>
+          <p>Les {commune.menuisiersRGE} menuisiers RGE actifs autour de {commune.nom} détiennent une ou plusieurs des qualifications suivantes, selon leur spécialité :</p>
+          <div class="table-scroll-wrapper" style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); overflow: hidden; margin: 20px 0;">
+            <table class="data-table" style="width: 100%; border-collapse: collapse; margin: 0;">
+              <thead>
+                <tr style="background-color: var(--primary-light); color: var(--primary);">
+                  <th style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: left;">Qualification</th>
+                  <th style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: left;">Organisme</th>
+                  <th style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: left;">Travaux couverts</th>
+                  <th style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: center;">Validité</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 700;">Qualibat 3511</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">Qualibat</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color);">Menuiseries extérieures, fenêtres, portes-fenêtres</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: center;">4 ans</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 700;">Qualibat 3512</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">Qualibat</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color);">Volets roulants, brise-soleil orientables</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: center;">4 ans</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 700;">Qualibat 3521</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">Qualibat</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color);">Vérandas et extensions vitrées</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: center;">4 ans</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px; font-weight: 700;">QualiSol / QualiPV</td>
+                  <td style="padding: 12px; color: var(--text-muted);">Qualit'EnR</td>
+                  <td style="padding: 12px;">Volets solaires, intégration photovoltaïque</td>
+                  <td style="padding: 12px; text-align: center;">Annuelle</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 13.5px; color: var(--text-muted);">La qualification Qualibat 3511 est la plus courante et la plus pertinente pour le remplacement de fenêtres à {commune.nom}. Elle atteste que l'artisan maîtrise la pose en rénovation comme en dépose totale, ainsi que les DTU 36.5 (menuiseries) et 37.1 (fermetures).</p>
+
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 35px; margin-bottom: 15px;">
+            Grille tarifaire moyenne des menuisiers à {commune.nom}
+          </h2>
+          <p>{content.tableIntro}</p>
+
+          <div class="table-scroll-wrapper" style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); overflow: hidden; margin: 25px 0;">
+            <table class="data-table" style="width: 100%; border-collapse: collapse; margin: 0;">
+              <thead>
+                <tr style="background-color: var(--primary-light); color: var(--primary);">
+                  <th style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: left;">Menuiserie / Prestation RGE</th>
+                  <th style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: left;">Matériau standard</th>
+                  <th style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right;">Tarif Moyen Posé TTC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 700;">Pose Fenêtre PVC double vitrage</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">Standard thermique Uw 1.3</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">{prices.pvcDouble.min} € – {prices.pvcDouble.max} €</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 700;">Pose Fenêtre Aluminium</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">Profilés fins avec rupture pont</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">{prices.aluDouble.min} € – {prices.aluDouble.max} €</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 700;">Pose Fenêtre Bois</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">Pin/chêne, esthétique traditionnelle</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">{prices.boisDouble.min} € – {prices.boisDouble.max} €</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 700;">Pose Baie coulissante alu</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">Grande baie double vitrage</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">{prices.baieAlu.min} € – {prices.baieAlu.max} €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5;">{content.marketDataText}</p>
+
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 35px; margin-bottom: 15px;">
+            Aides fiscales et démarches administratives à {commune.nom}
+          </h2>
+          <p>
+            {content.conseilAides} {content.savingsEstimate} Grâce à la TVA réduite à 5,5% appliquée directement sur la facture par votre artisan RGE, vous réalisez une économie immédiate sur l'achat et la pose de vos menuiseries.
+          </p>
+
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 35px; margin-bottom: 15px;">
+            Secteur sauvegardé et conformité à {commune.nom}
+          </h2>
+          <p>
+            {content.abfRegulations}
+          </p>
+          <p>
+            {content.windExposureContext}
+          </p>
+
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 30px; padding-top: 15px; border-top: 1px solid var(--border-color); line-height: 1.5; font-style: italic;">
+            {content.sourcesCitation} Dernière mise à jour : Juin 2026.
+          </p>
+
+          <!-- In-content dynamic guide links (SEO) -->
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 40px; margin-bottom: 15px;">
+            Ressources et Guides utiles pour votre chantier
+          </h2>
+          <div style="display: grid; grid-template-columns: 1fr; gap: 12px;">
+            {content.guideLinks.map(g => (
+              <a href={g.href} style="display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--primary-light); border-radius: var(--radius-sm); border: 1px solid var(--border-color); text-decoration: none; transition: transform 0.15s ease;">
+                <span style="font-size: 14px; font-weight: 700; color: var(--primary); font-family: var(--font-heading);">{g.label}</span>
+                <span style="font-size: 12.5px; color: var(--text-muted); margin-left: auto;">{g.desc}</span>
+              </a>
+            ))}
+          </div>
+
+          <!-- OpenStreetMap/Google Maps localized wrapper -->
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 45px; margin-bottom: 15px;">
+            Menuisiers RGE intervenant sur {commune.nom} et sa région
+          </h2>
+          <p>
+            Nos artisans qualifiés RGE couvrent l'intégralité du territoire de {commune.nom} et des villes limitrophes du 13.
+          </p>
+          <CityMap cityName={commune.nom} zip={commune.codePostal} />
+
+          <!-- FAQ Accordion -->
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 45px; margin-bottom: 20px;">
+            FAQ : Artisans Menuisiers RGE à {commune.nom}
+          </h2>
+          <div class="faq-accordion" style="display: flex; flex-direction: column; gap: 15px;">
+            {content.faqItems.map((faq, idx) => (
+              <details style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 15px 20px;" open={idx === 0}>
+                <summary style="font-family: var(--font-heading); font-weight: 800; color: var(--primary); cursor: pointer; font-size: 15.5px; display: flex; justify-content: space-between; align-items: center; list-style: none;">
+                  <span>{faq.question}</span>
+                  <span style="color: var(--secondary); font-weight: bold;">▼</span>
+                </summary>
+                <p style="margin-top: 12px; margin-bottom: 0; font-size: 14.5px; line-height: 1.55; color: var(--text-muted);">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+
+        </div>
+
+        <!-- Sidebar / Navigation widget -->
+        <aside class="city-sidebar" style="display: flex; flex-direction: column; gap: 30px;">
+          
+          <!-- Local Info Widget -->
+          <div class="sidebar-widget" style="background: var(--card-bg); padding: 25px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <h3 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">
+              📍 Fiche Locale : {commune.nom}
+            </h3>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; color: var(--text);">
+              <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--primary-light); padding-bottom: 8px;">
+                <span>Code Postal</span>
+                <strong>{commune.codePostal}</strong>
+              </li>
+              <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--primary-light); padding-bottom: 8px;">
+                <span>Logements recensés</span>
+                <strong>{commune.logements?.toLocaleString('fr-FR')}</strong>
+              </li>
+              <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--primary-light); padding-bottom: 8px;">
+                <span>Nombre d'artisans RGE</span>
+                <strong>{commune.menuisiersRGE} actifs</strong>
+              </li>
+              <li style="display: flex; justify-content: space-between;">
+                <span>Mistral / Vent</span>
+                <strong style="color: var(--secondary);">{commune.windExposure}</strong>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dynamic links page types (main vs pvc vs rge) -->
+          <div class="sidebar-widget" style="background: var(--card-bg); padding: 25px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <h3 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">
+              📂 Offres Spécialisées
+            </h3>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px;">
+              <li>
+                🔍 <a href={`/changement-fenetre-${commune.slug}/`} style="color: var(--secondary); font-weight: 700; text-decoration: none;">Pose de Fenêtres à {commune.nom} (Général)</a>
+              </li>
+              <li>
+                🔍 <a href={`/fenetre-pvc-${commune.slug}/`} style="color: var(--secondary); font-weight: 700; text-decoration: none;">Pose de Fenêtres PVC à {commune.nom}</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Official Links -->
+          <div class="sidebar-widget" style="background: var(--card-bg); padding: 25px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <h3 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">
+              🔗 Liens Importants
+            </h3>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px; font-size: 12.5px;">
+              {content.externalLinks.map(link => (
+                <li>
+                  <a href={link.url} target="_blank" rel="noopener noreferrer" style="color: var(--secondary); font-weight: 700; text-decoration: none; display: block; margin-bottom: 3px;">
+                    {link.label} &rarr;
+                  </a>
+                  <span style="color: var(--text-muted); line-height: 1.35; display: block;">{link.description}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Localized Proximity Links (SEO Interlinking) -->
+          <div class="sidebar-widget" style="background: var(--card-bg); padding: 25px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <h3 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">
+              📍 Secteurs proches (13)
+            </h3>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+              {nearbyCommunes.map((c) => (
+                <li>
+                  <a href={`/menuisier-rge-${c.slug}/`} style="color: var(--text); text-decoration: none; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f3f4f6; padding-bottom: 6px;">
+                    <span>{c.nom} <span style="font-size: 11px; color: var(--text-muted);">({c.codePostal})</span></span>
+                    <span style="color: var(--accent); font-weight: bold;">&rarr;</span>
+                  </a>
+                  <div style="font-size: 10px; display: flex; gap: 5px; margin-top: 2px;">
+                    <a href={`/changement-fenetre-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;" title={`Changement Fenêtres ${c.nom}`}>menuiserie</a> · 
+                    <a href={`/fenetre-pvc-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;" title={`Fenêtres PVC ${c.nom}`}>pvc</a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .waves-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M0 30 Q15 20 30 30 T60 30' fill='none' stroke='%23bae6fd' stroke-width='1.5' stroke-opacity='0.05'/%3E%3C/svg%3E");
+    z-index: 1;
+  }
+  
+  @media (max-width: 992px) {
+    .hero-columns {
+      grid-template-columns: 1fr !important;
+      gap: 30px !important;
+    }
+    .two-column-layout {
+      grid-template-columns: 1fr !important;
+      gap: 35px !important;
+    }
+  }
+
+  /* Rich text style details */
+  .rich-text :global(h2) {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 35px;
+    margin-bottom: 15px;
+    border-bottom: 1.5px solid var(--border-color);
+    padding-bottom: 8px;
+  }
+  .rich-text :global(p) {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  
+  /* Details summary dropdown styles */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details summary:hover {
+    color: var(--secondary) !important;
+  }
+  
+  @media (max-width: 768px) {
+    .key-features-list {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+    .city-hero h1 {
+      font-size: 26px !important;
+    }
+    .city-hero {
+      padding: 40px 0 50px !important;
+    }
+  }
+</style>

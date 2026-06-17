@@ -1,0 +1,194 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import config from '../data/config.json';
+
+const title = `Quel matériau choisir pour vos fenêtres ? PVC, Alu ou Bois — Guide 2026`;
+const description = `Comparatif complet des matériaux de fenêtre (PVC, Aluminium, Bois, Mixte) pour isoler votre maison dans les Bouches-du-Rhône. Avantages, limites et prix.`;
+
+const breadcrumbItems = [
+  { label: "Accueil", href: "/" },
+  { label: "Guide Matériaux", href: "/guide-choix-fenetre/" }
+];
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+    breadcrumbItems={breadcrumbItems}
+  />
+
+  <Breadcrumb items={breadcrumbItems} />
+
+  <div class="container" style="padding-top: 40px; padding-bottom: 70px;">
+    <div style="margin-top: 30px; margin-bottom: 50px;">
+      <span style="background: rgba(249, 115, 22, 0.08); color: var(--secondary); font-weight: 800; font-size: 11px; padding: 6px 14px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 15px;">
+        Dossier Conseil Technique
+      </span>
+      <h1 style="font-size: 38px; color: var(--primary); font-family: var(--font-heading); font-weight: 950; line-height: 1.2;">
+        🔍 PVC, Aluminium ou Bois : Quel matériau choisir pour ses fenêtres ?
+      </h1>
+      <p style="color: var(--text-muted); font-size: 17px; max-width: 850px; margin: 15px auto 0; text-align: center; line-height: 1.6;">
+        Le choix du matériau est l'étape la plus structurante de votre projet de rénovation dans les Bouches-du-Rhône. Isolation thermique face au mistral ou à la chaleur, prix posés et respect des règles d'urbanisme (ABF) : comparez en détail le PVC, l'alu, le bois et le mixte.
+      </p>
+    </div>
+
+    <div class="two-column-layout">
+      <!-- Main Content -->
+      <div class="static-main-content">
+        <!-- Cover Image -->
+        <div style="margin-bottom: 35px; border-radius: var(--radius-md); overflow: hidden; border: 2px solid var(--border-color); box-shadow: var(--shadow-sm);">
+          <img 
+            src="/images/guide-materiaux.png" 
+            alt="Trois profilés de fenêtre côte à côte : PVC blanc, alu gris anthracite et bois de chêne" 
+            style="width: 100%; height: auto; max-height: 380px; object-fit: cover; display: block;"
+          />
+        </div>
+
+        <h2>Tableau de synthèse comparatif des matériaux</h2>
+        <p>
+          Chaque matériau possède ses propres coefficients de transmission thermique, sa résistance aux intempéries et ses contraintes budgétaires. Voici un comparatif de synthèse 2026 :
+        </p>
+
+        <div class="table-scroll-wrapper" style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 30px;">
+          <table class="data-table" style="width: 100%; margin: 0; border-collapse: collapse;">
+            <thead>
+              <tr style="background-color: var(--primary-light); color: var(--primary);">
+                <th style="padding: 12px; border-bottom: 1px solid var(--border-color);">Matériau</th>
+                <th style="padding: 12px; border-bottom: 1px solid var(--border-color);">Isolation ($U_w$)</th>
+                <th style="padding: 12px; border-bottom: 1px solid var(--border-color);">Résistance Mistral / Mer</th>
+                <th style="padding: 12px; border-bottom: 1px solid var(--border-color);">Entretien requis</th>
+                <th style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right;">Budget Moyen Posé</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color);"><strong>PVC (uPVC)</strong></td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: #16a34a; font-weight: bold;">Excellent ($U_w \approx 1,1 - 1,3$)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color);">Excellente (insensible au sel)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color);">Nul (simple nettoyage)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">450 € - 900 €</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color);"><strong>Aluminium</strong></td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color);">Correct ($U_w \approx 1,3 - 1,5$)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: #16a34a; font-weight: bold;">Maximale (très rigide)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color);">Nul (simple nettoyage)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">700 € - 1 400 €</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color);"><strong>Bois</strong></td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: #16a34a; font-weight: bold;">Excellent ($U_w \approx 1,2 - 1,4$)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color);">Moyen (sensible à l'humidité)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: #b91c1c; font-weight: bold;">Élevé (peinture / lasure)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">600 € - 1 200 €</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color);"><strong>Mixte Bois-Alu</strong></td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: #16a34a; font-weight: bold;">Exceptionnel ($U_w \approx 1,0 - 1,2$)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: #16a34a; font-weight: bold;">Maximale (alu extérieur)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color);">Nul (simple nettoyage)</td>
+                <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">900 € - 1 800 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Comprendre les indicateurs techniques clés ($U_w, U_g, S_w, T_L, AEV$)</h2>
+        <p>
+          Pour comparer objectivement les devis de menuiserie, vous devez vous pencher sur les indicateurs de performance thermique obligatoirement fournis par le menuisier :
+        </p>
+        <ul style="margin-left: 20px; margin-bottom: 30px; display: flex; flex-direction: column; gap: 10px;">
+          <li>
+            <strong>Le coefficient $U_w$ (Window) :</strong> Il indique le transfert de chaleur global de la fenêtre (vitrage + profilé). Plus il est bas, plus la fenêtre est isolante. Pour obtenir les aides publiques, il doit être $\le 1,3$ W/m².K pour le PVC, et $\le 1,4$ W/m².K pour l'aluminium ou le bois.
+          </li>
+          <li>
+            <strong>Le coefficient $U_g$ (Glass) :</strong> Il mesure la performance du vitrage seul. Un double vitrage standard possède un $U_g$ de $1,1$ W/m².K contre $5,8$ pour un vitrage simple historique.
+          </li>
+          <li>
+            <strong>Le facteur solaire $S_w$ (Solar) :</strong> Il exprime la capacité de la fenêtre à laisser entrer l'énergie solaire. Compris entre 0 et 1, un facteur de $0,4$ signifie que 40% de la chaleur solaire pénètre dans la pièce. Dans les Bouches-du-Rhône, un $S_w$ modéré évite les surchauffes estivales sans pour autant couper la lumière naturelle.
+          </li>
+          <li>
+            <strong>La transmission lumineuse $T_L$ :</strong> C'est la part de lumière visible traversant le vitrage. Elle doit être maximale (proche de 0,80) pour garantir la luminosité de vos pièces.
+          </li>
+          <li>
+            <strong>Le classement AEV (Air, Eau, Vent) :</strong> Indispensable pour lutter contre le Mistral. Recherchez des menuiseries certifiées au minimum **A*3 E*5B V*C3**. Le chiffre après le V (la résistance au vent) indique la déformation sous charge de vent : une classe C3 résiste de manière optimale aux tempêtes de mistral à plus de 110 km/h.
+          </li>
+        </ul>
+
+        <h2>1. Le PVC : Performance thermique et coût maîtrisé</h2>
+        <p>
+          Le PVC (uPVC) est le matériau de rénovation le plus vendu dans les Bouches-du-Rhône (plus de 65% des chantiers). Les profilés modernes intègrent plusieurs chambres isolantes (généralement 5 à 7) qui agissent comme des barrières thermiques naturelles.
+        </p>
+        <p>
+          <strong>Avantages principaux :</strong> Isolation thermique inégalable pour le prix, aucun entretien requis, insensible aux sels et embruns marins pour les logements situés sur le littoral (Marseille, La Ciotat, Martigues).
+        </p>
+        <p>
+          <strong>Limites :</strong> Profilés plus massifs que l'aluminium, ce qui réduit la surface vitrée et l'apport lumineux global. Il est également moins adapté pour les baies coulissantes de grandes dimensions (supérieures à 2,40 m de large).
+        </p>
+
+        <h2>2. L'Aluminium : Design, lumière et rigidité</h2>
+        <p>
+          L'aluminium se distingue par sa rigidité structurelle. Elle permet de fabriquer des montants de fenêtres extrêmement fins, optimisant le clair de vitrage (surface vitrée). Il est le matériau roi pour les grandes baies vitrées coulissantes.
+        </p>
+        <p>
+          <strong>Avantages principaux :</strong> Très moderne, disponible dans des centaines de teintes RAL (dont le célèbre gris anthracite texturé), profilés fins maximisant la lumière du jour, résiste parfaitement à la déformation sous les fortes pressions de vent (mistral).
+        </p>
+        <p>
+          <strong>Limites :</strong> L'aluminium conduit naturellement le chaud et le froid. Il doit obligatoirement intégrer des barrettes de <strong>rupture de pont thermique</strong> en polyamide dans le cadre pour être isolant. De ce fait, les prix sont plus élevés que le PVC de 30% à 50%.
+        </p>
+
+        <h2>3. Le Bois : Isolation naturelle et esthétique provençale</h2>
+        <p>
+          Matériau noble, chaleureux et renouvelable, le bois offre des performances d'isolation acoustique et thermique naturelles remarquables. Dans les Bouches-du-Rhône, il est incontournable pour conserver le cachet historique des mas provençaux ou des bastides.
+        </p>
+        <p>
+          <strong>Avantages principaux :</strong> Excellentes performances d'isolation acoustique, esthétique traditionnelle inégalée, très haute durabilité si entretenu. Il est imposé par les Architectes des Bâtiments de France (ABF) dans les zones sauvegardées (secteurs d'Aix-en-Provence, Arles ou Saint-Rémy).
+        </p>
+        <p>
+          <strong>Limites :</strong> Nécessite un entretien protecteur (lasure ou peinture microporeuse) tous les 5 à 10 ans pour résister au soleil intense et au vent desséchant du Sud. Le coût à l'achat est plus élevé que le PVC.
+        </p>
+
+        <h2>4. Le Mixte Bois-Alu : Le nec plus ultra de la menuiserie</h2>
+        <p>
+          Les menuiseries mixtes associent l'esthétisme chaleureux et l'isolation naturelle du bois à l'intérieur de la pièce, à la résistance extrême de l'aluminium thermolaqué sur la face extérieure exposée à la pluie et au soleil.
+        </p>
+        <p>
+          <strong>Avantages principaux :</strong> Performances thermiques record (souvent $U_w \approx 1,0$), esthétique haut de gamme, aucun entretien extérieur, durée de vie record dépassant 40 ans.
+        </p>
+        <p>
+          <strong>Limites :</strong> Son seul inconvénient réside dans son coût, qui représente le budget le plus élevé du marché.
+        </p>
+      </div>
+
+      <!-- Sidebar Form Widget -->
+      <aside class="static-sidebar">
+        <div class="sidebar-widget bg-blue-gradient">
+          <h3>Demander conseil à un pro</h3>
+          <p>
+            Vous hésitez sur le matériau adapté à votre PLU ou à votre exposition au vent dans le 13 ? Obtenez l'avis gratuit d'un installateur certifié RGE de votre secteur.
+          </p>
+          <a href="/devis/" class="sidebar-cta-gold">📋 Obtenir 3 devis gratuits</a>
+        </div>
+        
+        <div class="sidebar-widget">
+          <h3>Attention aux zones ABF</h3>
+          <p>
+            Si votre habitation est située dans le rayon d'un monument historique (comme les centres-villes d'Aix-en-Provence ou d'Arles), les menuiseries en PVC blanc classique sont généralement interdites. Le bois ou l'aluminium de couleur validée par l'ABF y sont exigés.
+          </p>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3>Le Vitrage Intelligent</h3>
+          <p>
+            Dans le Sud, privilégiez le <strong>double vitrage à faible émissivité avec contrôle solaire</strong>. Ce vitrage comporte des couches d'oxydes métalliques qui réfléchissent les rayonnements infrarouges du soleil vers l'extérieur, maintenant votre maison fraîche en été.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Layout>

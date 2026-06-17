@@ -1,0 +1,233 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import config from '../data/config.json';
+
+const title = `Aides MaPrimeRénov' Fenêtres 2026 dans les Bouches-du-Rhône (13)`;
+const description = `Guide complet 2026 sur les subventions MaPrimeRénov' pour le changement de fenêtres. Découvrez les barèmes de revenus Hors Île-de-France et les étapes de dossier.`;
+
+const breadcrumbItems = [
+  { label: "Accueil", href: "/" },
+  { label: "Aides MaPrimeRénov'", href: "/aides-maprimenrenov/" }
+];
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+    breadcrumbItems={breadcrumbItems}
+  />
+
+  <Breadcrumb items={breadcrumbItems} />
+
+  <div class="container" style="padding-top: 40px; padding-bottom: 70px;">
+    <div style="margin-top: 30px; margin-bottom: 50px;">
+      <span style="background: rgba(249, 115, 22, 0.08); color: var(--secondary); font-weight: 800; font-size: 11px; padding: 6px 14px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 15px;">
+        Subventions Publiques 2026
+      </span>
+      <h1 style="font-size: 38px; color: var(--primary); font-family: var(--font-heading); font-weight: 950; line-height: 1.2;">
+        🛡️ Aides MaPrimeRénov' Fenêtres 2026 : Le Guide Complet (13)
+      </h1>
+      <p style="color: var(--text-muted); font-size: 17px; max-width: 850px; margin: 15px auto 0; line-height: 1.6;">
+        Vous habitez Marseille, Aix-en-Provence ou une autre commune des Bouches-du-Rhône ? L'État subventionne le remplacement de vos fenêtres simple vitrage pour lutter contre les bouilloires thermiques en été et le mistral en hiver. Retrouvez ici les conditions, étapes et plafonds détaillés 2026.
+      </p>
+    </div>
+
+    <div class="two-column-layout">
+      <!-- Main Content -->
+      <div class="static-main-content">
+        <!-- Cover Image -->
+        <div style="margin-bottom: 35px; border-radius: var(--radius-md); overflow: hidden; border: 2px solid var(--border-color); box-shadow: var(--shadow-sm);">
+          <img 
+            src="/images/guide-maprimerenov.png" 
+            alt="Illustration MaPrimeRénov' et financement transition énergétique" 
+            style="width: 100%; height: auto; max-height: 380px; object-fit: cover; display: block;"
+          />
+        </div>
+
+        <h2>MaPrimeRénov' Parois Vitrées : Le fonctionnement en 2026</h2>
+        <p>
+          Le dispositif <strong>MaPrimeRénov'</strong>, géré par l'Agence Nationale de l'Habitat (ANAH), est la principale aide publique pour la rénovation énergétique. Pour le changement de fenêtres, le dispositif cible le **remplacement de parois vitrées simples par du double vitrage renforcé**. 
+        </p>
+        <p>
+          Si vous possédez déjà des doubles vitrages (même anciens), l'aide n'est pas applicable, à moins de s'inscrire dans une démarche de **Rénovation D'ampleur** (parcours accompagné incluant un gain d'au moins deux classes DPE).
+        </p>
+        <p>
+          En faisant appel à un **artisan qualifié RGE** dans le 13, vous débloquez non seulement MaPrimeRénov', mais également d'autres aides financières cumulables qui réduisent votre reste à charge.
+        </p>
+
+        <h2>Les montants des aides forfaitaires par fenêtre (Parcours Geste par Geste)</h2>
+        <p>
+          L'aide est forfaitaire. C'est-à-dire qu'un montant fixe vous est versé pour chaque fenêtre ou porte-fenêtre installée, selon votre catégorie de ressources (couleur attribuée par l'ANAH) :
+        </p>
+
+        <div class="table-scroll-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Catégorie ANAH</th>
+                <th>Profil de Revenus</th>
+                <th>Subvention par Fenêtre</th>
+                <th>Prime CEE (Cumulable)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color: #2563eb;">Bleu</strong></td>
+                <td>Revenus Très Modestes</td>
+                <td class="price" style="color: var(--secondary);">100 € / équipement</td>
+                <td class="price">~40 € / équipement</td>
+              </tr>
+              <tr>
+                <td><strong style="color: #eab308;">Jaune</strong></td>
+                <td>Revenus Modestes</td>
+                <td class="price" style="color: var(--secondary);">80 € / équipement</td>
+                <td class="price">~40 € / équipement</td>
+              </tr>
+              <tr>
+                <td><strong style="color: #a855f7;">Violet</strong></td>
+                <td>Revenus Intermédiaires</td>
+                <td class="price" style="color: var(--secondary);">40 € / équipement</td>
+                <td class="price">~20 € / équipement</td>
+              </tr>
+              <tr>
+                <td><strong style="color: #db2777;">Rose</strong></td>
+                <td>Revenus Supérieurs</td>
+                <td class="price" style="color: var(--secondary);">0 €</td>
+                <td class="price">~20 € / équipement</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Barème officiel des ressources 2026 (Échelle Province / Hors Île-de-France)</h2>
+        <p>
+          Le département des Bouches-du-Rhône (13) applique le barème de ressources **Province**. Vos revenus sont appréciés sur la base de votre Revenu Fiscal de Référence (RFR) indiqué sur votre dernier avis d'imposition :
+        </p>
+
+        <div class="table-scroll-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Foyer (personnes)</th>
+                <th>Très modestes (Bleu)</th>
+                <th>Modestes (Jaune)</th>
+                <th>Intermédiaires (Violet)</th>
+                <th>Supérieurs (Rose)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 700;">1 personne</td>
+                <td>Moins de 17 009 €</td>
+                <td>De 17 009 € à 21 866 €</td>
+                <td>De 21 866 € à 32 967 €</td>
+                <td>Plus de 32 967 €</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">2 personnes</td>
+                <td>Moins de 24 875 €</td>
+                <td>De 24 875 € à 31 889 €</td>
+                <td>De 31 889 € à 47 907 €</td>
+                <td>Plus de 47 907 €</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">3 personnes</td>
+                <td>Moins de 29 907 €</td>
+                <td>De 29 907 € à 38 349 €</td>
+                <td>De 38 349 € à 57 608 €</td>
+                <td>Plus de 57 608 €</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">4 personnes</td>
+                <td>Moins de 34 948 €</td>
+                <td>De 34 948 € à 44 802 €</td>
+                <td>De 44 802 € à 67 226 €</td>
+                <td>Plus de 67 226 €</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 700;">Par personne sup.</td>
+                <td>+ 5 045 €</td>
+                <td>+ 5 045 € à + 6 462 €</td>
+                <td>+ 6 462 € à + 9 622 €</td>
+                <td>Plus de 9 622 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Les 5 étapes incontournables pour monter votre dossier d'aide</h2>
+        <p>
+          Pour éviter tout refus de subvention, vous devez impérativement suivre la procédure officielle dans l'ordre suivant :
+        </p>
+        <ol style="margin-left: 20px; margin-bottom: 30px; display: flex; flex-direction: column; gap: 12px; font-size: 15.5px; line-height: 1.6;">
+          <li>
+            <strong>1. Demander une visite technique et des devis :</strong> Faites venir un artisan **certifié RGE** qualifié dans les Bouches-du-Rhône. Le devis doit indiquer explicitement la dépose des anciennes fenêtres simple vitrage et spécifier les performances isolantes des nouvelles menuiseries ($U_w$ et $S_w$).
+          </li>
+          <li>
+            <strong>2. Créer votre compte sur le portail officiel :</strong> Rendez-vous sur <a href="https://maprimerenov.gouv.fr" target="_blank" rel="noopener noreferrer" style="color: var(--secondary); font-weight: 700;">maprimerenov.gouv.fr</a> et renseignez les informations de votre foyer (RFR, composition familiale).
+          </li>
+          <li>
+            <strong>3. Déposer votre demande avant signature :</strong> Téléversez le devis **non signé** sur le portail de l'ANAH. <strong style="color: #b91c1c;">ATTENTION :</strong> Ne commencez jamais les travaux et ne signez pas le devis avant d'avoir reçu l'accusé de réception ou l'accord d'attribution de l'aide de la part de l'ANAH.
+          </li>
+          <li>
+            <strong>4. Réalisation des travaux :</strong> Une fois le dossier pré-approuvé, signez le devis et faites réaliser le chantier par votre menuisier RGE.
+          </li>
+          <li>
+            <strong>5. Demande de paiement :</strong> Envoyez la facture finale acquittée et votre RIB sur votre compte en ligne. La subvention vous est versée directement par virement bancaire.
+          </li>
+        </ol>
+
+        <h2>Quelles sont les aides cumulables avec MaPrimeRénov' ?</h2>
+        <p>
+          Pour abaisser encore plus le coût final de votre projet d'isolation, vous disposez de 3 aides complémentaires cumulables :
+        </p>
+        <h3>1. Les Primes CEE (Fournisseurs d'énergie)</h3>
+        <p>
+          Ces primes découlent des certificats d'économies d'énergie imposés par l'État aux fournisseurs. Elles varient de 20 € à 40 € par fenêtre selon vos revenus. Très souvent, les artisans partenaires déduisent directement cette prime CEE de votre devis pour vous éviter l'avance de trésorerie.
+        </p>
+        <h3>2. La TVA réduite à 5,5%</h3>
+        <p>
+          Contrairement à la TVA standard de 20%, la pose de fenêtres double vitrage par un menuisier RGE bénéficie d'un taux réduit à 5,5%. Cette réduction est appliquée immédiatement sur la facture pour tout logement de plus de 2 ans.
+        </p>
+        <h3>3. L'Éco-Prêt à Taux Zéro (Éco-PTZ)</h3>
+        <p>
+          Si vous avez un reste à charge important, vous pouvez solliciter auprès de votre banque un Éco-PTZ. Ce prêt à taux d'intérêt de 0% permet d'emprunter jusqu'à 15 000 € pour un changement de parois vitrées simples, remboursable sur une durée maximale de 15 ans.
+        </p>
+      </div>
+
+      <!-- Sidebar Form Widget -->
+      <aside class="static-sidebar">
+        <div class="sidebar-widget bg-blue-gradient">
+          <h3>Simuler vos aides 2026</h3>
+          <p>
+            Les aides nationales et primes CEE s'ajustent selon la configuration de votre logement et de vos revenus fiscaux. Obtenez une estimation rapide et gratuite.
+          </p>
+          <a href="/devis/" class="sidebar-cta-gold">📋 Calculer mes aides</a>
+        </div>
+        
+        <div class="sidebar-widget">
+          <h3>Le label RGE est obligatoire</h3>
+          <p>
+            Pour prétendre à n'importe quelle subvention publique ou au taux de TVA de 5,5%, la pose doit obligatoirement être réalisée par une entreprise certifiée RGE. Les professionnels référencés sur notre site possèdent tous une certification en cours de validité.
+          </p>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3>Coefficients requis</h3>
+          <p>
+            Pour être éligibles aux aides, vos futures fenêtres doivent impérativement respecter les minima thermiques suivants :
+            <br /><br />
+            - <strong>PVC :</strong> Uw ≤ 1.3 W/m².K et Sw ≥ 0.3
+            <br />
+            - <strong>Bois / Alu :</strong> Uw ≤ 1.4 W/m².K et Sw ≥ 0.3
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Layout>

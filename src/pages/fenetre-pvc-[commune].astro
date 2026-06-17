@@ -1,0 +1,443 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import StepsForm from '../components/StepsForm.astro';
+import CityMap from '../components/CityMap.astro';
+import communes from '../data/communes.json';
+import { generateCommuneContent, getDynamicPrices } from '../lib/contentEngine';
+import { getSmartNearbyCommunes } from '../lib/geoLinks';
+import config from '../data/config.json';
+
+export async function getStaticPaths() {
+  return communes.map((commune) => ({
+    params: { commune: commune.slug },
+    props: { commune }
+  }));
+}
+
+const { commune } = Astro.props;
+
+// Generate spun localized content focused on PVC
+const content = generateCommuneContent(commune, 'pvc');
+const prices = getDynamicPrices(commune);
+const nearbyCommunes = getSmartNearbyCommunes(commune.slug, communes, 6, 2);
+
+const title = `Fenêtre PVC à ${commune.nom} (${commune.codePostal}) — Pose & Prix Double Vitrage`;
+const description = `Vous cherchez des fenêtres PVC double vitrage performantes à ${commune.nom} ? Tarifs de pose 2026, coefficients Uw isolants, subventions ANAH et comparatif de 3 devis RGE.`;
+
+const breadcrumbItems = [
+  { label: "Accueil", href: "/" },
+  { label: "Villes (13)", href: "/communes/" },
+  { label: `Fenêtre PVC ${commune.nom}` }
+];
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup 
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+    faqItems={content.faqItems}
+    breadcrumbItems={breadcrumbItems}
+    communeName={commune.nom}
+  />
+
+  <Breadcrumb items={breadcrumbItems} />
+
+  <!-- Localized Hero Section -->
+  <section class="city-hero" style="background: linear-gradient(135deg, var(--primary) 0%, #0f172a 100%); color: white; padding: 60px 0 80px; position: relative; overflow: hidden; border-bottom: 5px solid var(--secondary);">
+    <div class="waves-pattern"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="hero-columns" style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;">
+        
+        <!-- Left Text Column -->
+        <div class="hero-left">
+          <div class="aides-badge-shimmer" style="display: inline-block; background: linear-gradient(135deg, var(--secondary) 0%, #ea580c 100%); color: white; font-weight: 800; font-size: 11px; padding: 6px 14px; border-radius: 50px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3); position: relative; overflow: hidden;">
+            📈 PVC double vitrage à partir de {prices.pvcDouble.min} € posé
+          </div>
+          
+          <h1 style="font-family: var(--font-heading); font-size: 38px; font-weight: 950; line-height: 1.25; margin-bottom: 20px; color: white;">
+            Fenêtre PVC à <span style="color: var(--secondary);">{commune.nom}</span> ({commune.codePostal})
+          </h1>
+          
+          <p style="font-size: 17px; line-height: 1.6; color: var(--primary-light); margin-bottom: 25px;">
+            {content.introParagraph}
+          </p>
+
+          <div class="key-features-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14.5px;">
+              <span style="color: var(--secondary); font-size: 18px;">✓</span> Meilleur Rapport Isolation/Prix
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14.5px;">
+              <span style="color: var(--secondary); font-size: 18px;">✓</span> Sans Entretien &amp; Anti-Corrosion
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14.5px;">
+              <span style="color: var(--secondary); font-size: 18px;">✓</span> Coefficient thermique Uw &lt; 1.3
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14.5px;">
+              <span style="color: var(--secondary); font-size: 18px;">✓</span> Isolation Phonique Renforcée
+            </div>
+          </div>
+
+          <div class="local-fact-card" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); padding: 20px; border-radius: var(--radius-md); backdrop-filter: blur(10px);">
+            <h4 style="margin: 0 0 8px; font-size: 14px; font-family: var(--font-heading); text-transform: uppercase; color: var(--secondary); font-weight: 800;">Atouts PVC localisés</h4>
+            <p style="margin: 0; font-size: 13.5px; color: var(--primary-light); line-height: 1.5;">
+              À {commune.nom}, {commune.logementsMaison}% des habitations sont des maisons individuelles. Le PVC est idéal pour équiper ces biens car il ne souffre d'aucune décoloration ou corrosion face à l'exposition prolongée aux UV sous le soleil provençal.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Form Column -->
+        <div class="hero-right">
+          <div id="devis-form-container" style="background: var(--card-bg); border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-lg); overflow: hidden;">
+            <div style="background: var(--primary); padding: 20px 30px; text-align: center; border-bottom: 2px solid var(--border-color);">
+              <h3 style="margin: 0; color: white; font-family: var(--font-heading); font-size: 18px; font-weight: 800;">Estimez vos aides PVC à {commune.nom}</h3>
+              <p style="margin: 5px 0 0; color: var(--primary-light); font-size: 13px;">Réponse en 2 minutes - Gratuit &amp; RGE</p>
+            </div>
+            <div style="padding: 25px 30px;">
+              <StepsForm initialZip={commune.codePostal} initialCommune={commune.nom} />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Localized Detail Content Section -->
+  <section class="city-details" style="padding: 60px 0 80px; background-color: var(--bg);">
+    <div class="container">
+      <div class="two-column-layout" style="display: grid; grid-template-columns: 2.3fr 1fr; gap: 40px; align-items: start;">
+        
+        <!-- Main spun content card -->
+        <div class="city-main-content rich-text" style="background: var(--card-bg); padding: 45px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-sm);">
+          
+          <h2 style="font-family: var(--font-heading); font-size: 26px; font-weight: 850; color: var(--primary); margin-top: 0; margin-bottom: 20px;">
+            Les avantages de la menuiserie PVC à {commune.nom} (13)
+          </h2>
+          <p>
+            La fenêtre en PVC double vitrage reste la menuiserie la plus installée dans les Bouches-du-Rhône. Elle combine un prix particulièrement accessible à des coefficients thermiques Uw remarquables. {content.anecdotePatrimoine}
+          </p>
+          <p>
+            En choisissant des profilés PVC multi-chambres avec intercalaires warm-edge sous le climat de {commune.nom}, vous bloquez efficacement la chaleur en plein été et supprimez les déperditions d'air froid en hiver. {content.savingsEstimate}
+          </p>
+          
+          <blockquote style="border-left: 4px solid var(--secondary); background: var(--primary-light); padding: 20px; margin: 25px 0; border-radius: var(--radius-sm); font-style: italic; color: var(--primary); font-size: 14.5px; line-height: 1.5;">
+            {content.expertTip}
+          </blockquote>
+
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 35px; margin-bottom: 15px;">
+            Les 5 atouts du PVC en climat méditerranéen à {commune.nom}
+          </h2>
+          <p>Le PVC s'est imposé comme le matériau de fenêtre le plus installé dans les Bouches-du-Rhône pour des raisons objectives liées au climat local. Voici pourquoi il est particulièrement adapté à {commune.nom}.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0;">
+            <div style="padding: 20px; background: var(--primary-light); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+              <div style="font-size: 28px; margin-bottom: 8px;">☀️</div>
+              <strong style="color: var(--primary); font-family: var(--font-heading); font-size: 15px; display: block; margin-bottom: 6px;">Résistance aux UV</strong>
+              <p style="margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.45;">Les stabilisants anti-UV des profilés modernes empêchent le jaunissement même après 2 800 h/an d'ensoleillement à {commune.nom}. Garantie fabricant de 10 ans minimum.</p>
+            </div>
+            <div style="padding: 20px; background: var(--primary-light); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+              <div style="font-size: 28px; margin-bottom: 8px;">🌬️</div>
+              <strong style="color: var(--primary); font-family: var(--font-heading); font-size: 15px; display: block; margin-bottom: 6px;">Étanchéité au Mistral</strong>
+              <p style="margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.45;">Le triple joint périphérique EPDM des profilés PVC multi-chambres bloque intégralement l'air et l'eau, même en cas de rafales de {commune.windExposure?.includes('Très') ? 'plus de 100 km/h' : '80 km/h'} à {commune.nom}.</p>
+            </div>
+            <div style="padding: 20px; background: var(--primary-light); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+              <div style="font-size: 28px; margin-bottom: 8px;">🔇</div>
+              <strong style="color: var(--primary); font-family: var(--font-heading); font-size: 15px; display: block; margin-bottom: 6px;">Isolation acoustique</strong>
+              <p style="margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.45;">Les profilés PVC 5 à 7 chambres absorbent les vibrations sonores. Avec un double vitrage asymétrique, l'abattement acoustique atteint 38 dB, idéal pour les zones animées.</p>
+            </div>
+            <div style="padding: 20px; background: var(--primary-light); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+              <div style="font-size: 28px; margin-bottom: 8px;">🛡️</div>
+              <strong style="color: var(--primary); font-family: var(--font-heading); font-size: 15px; display: block; margin-bottom: 6px;">Anti-corrosion saline</strong>
+              <p style="margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.45;">Contrairement à l'aluminium non traité, le PVC ne subit aucune corrosion par les embruns salins. C'est le matériau de choix pour les communes littorales du 13.</p>
+            </div>
+            <div style="padding: 20px; background: var(--primary-light); border-radius: var(--radius-md); border: 1px solid var(--border-color); grid-column: span 2;">
+              <div style="font-size: 28px; margin-bottom: 8px;">💰</div>
+              <strong style="color: var(--primary); font-family: var(--font-heading); font-size: 15px; display: block; margin-bottom: 6px;">Meilleur rapport qualité-prix</strong>
+              <p style="margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.45;">Le PVC est 30 à 50% moins cher que l'aluminium pour des performances thermiques (Uw) souvent supérieures. À {commune.nom}, une fenêtre PVC standard posée par un RGE coûte entre {prices.pvcDouble.min} € et {prices.pvcDouble.max} €, contre {prices.aluDouble.min} € à {prices.aluDouble.max} € pour l'alu.</p>
+            </div>
+          </div>
+
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 40px; margin-bottom: 15px;">
+            Gammes PVC disponibles à {commune.nom} : entrée, confort et premium
+          </h2>
+          <p>Selon votre budget et vos exigences à {commune.nom}, trois gammes de fenêtres PVC sont proposées par nos menuisiers RGE partenaires :</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 20px 0;">
+            <div style="padding: 22px; background: white; border-radius: var(--radius-md); border: 2px solid var(--border-color); text-align: center;">
+              <span style="display: inline-block; background: var(--primary-light); color: var(--primary); font-weight: 800; font-size: 11px; padding: 4px 12px; border-radius: 50px; margin-bottom: 12px; text-transform: uppercase;">Entrée de gamme</span>
+              <h4 style="margin: 0 0 8px; font-family: var(--font-heading); color: var(--primary); font-size: 16px;">PVC Standard</h4>
+              <p style="font-size: 12.5px; color: var(--text-muted); margin: 0 0 12px; line-height: 1.4;">Profilé 3 chambres, double vitrage 4/16/4, blanc uniquement. Idéal pour un premier remplacement économique.</p>
+              <div style="font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--secondary);">{prices.pvcDouble.min} €</div>
+              <span style="font-size: 11px; color: var(--text-muted);">posé TTC</span>
+            </div>
+            <div style="padding: 22px; background: white; border-radius: var(--radius-md); border: 2px solid var(--secondary); text-align: center; position: relative; box-shadow: 0 4px 15px rgba(249, 115, 22, 0.15);">
+              <span style="display: inline-block; background: var(--secondary); color: white; font-weight: 800; font-size: 11px; padding: 4px 12px; border-radius: 50px; margin-bottom: 12px; text-transform: uppercase;">★ Recommandé</span>
+              <h4 style="margin: 0 0 8px; font-family: var(--font-heading); color: var(--primary); font-size: 16px;">PVC Confort</h4>
+              <p style="font-size: 12.5px; color: var(--text-muted); margin: 0 0 12px; line-height: 1.4;">Profilé 5 chambres, vitrage faible émissivité, warm-edge. Coloris au choix. Uw ≤ 1,3.</p>
+              <div style="font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--secondary);">{Math.round((prices.pvcDouble.min + prices.pvcDouble.max) / 2)} €</div>
+              <span style="font-size: 11px; color: var(--text-muted);">posé TTC</span>
+            </div>
+            <div style="padding: 22px; background: white; border-radius: var(--radius-md); border: 2px solid var(--border-color); text-align: center;">
+              <span style="display: inline-block; background: var(--primary); color: white; font-weight: 800; font-size: 11px; padding: 4px 12px; border-radius: 50px; margin-bottom: 12px; text-transform: uppercase;">Haut de gamme</span>
+              <h4 style="margin: 0 0 8px; font-family: var(--font-heading); color: var(--primary); font-size: 16px;">PVC Premium</h4>
+              <p style="font-size: 12.5px; color: var(--text-muted); margin: 0 0 12px; line-height: 1.4;">Profilé 7 chambres, triple vitrage argon, plaxé bois ou RAL. Uw ≤ 0,9. Sécurité RC2.</p>
+              <div style="font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--secondary);">{prices.pvcDouble.max} €</div>
+              <span style="font-size: 11px; color: var(--text-muted);">posé TTC</span>
+            </div>
+          </div>
+
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 35px; margin-bottom: 15px;">
+            Comparatif des tarifs PVC vs Autres Matériaux à {commune.nom}
+          </h2>
+          <p>{content.tableIntro}</p>
+
+          <div class="table-scroll-wrapper" style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); overflow: hidden; margin: 25px 0;">
+            <table class="data-table" style="width: 100%; border-collapse: collapse; margin: 0;">
+              <thead>
+                <tr style="background-color: var(--primary-light); color: var(--primary);">
+                  <th style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: left;">Matériau / Modèle</th>
+                  <th style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: left;">Avantage principal</th>
+                  <th style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right;">Prix Moyen Posé TTC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 700;">Fenêtre PVC standard</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">Isolation maximale, pas d'entretien</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">{prices.pvcDouble.min} € – {prices.pvcDouble.max} €</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 700;">Fenêtre Alu double vitrage</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">Esthétique moderne, finesse des cadres</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">{prices.aluDouble.min} € – {prices.aluDouble.max} €</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 700;">Fenêtre Bois double vitrage</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">Noblesse, obligatoire en zone historique ABF</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">{prices.boisDouble.min} € – {prices.boisDouble.max} €</td>
+                </tr>
+                <tr>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); font-weight: 700;">Fenêtre Mixte Bois-Alu</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">Intérieur bois et extérieur alu</td>
+                  <td style="padding: 12px; border-bottom: 1px solid var(--border-color); text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--secondary);">{prices.mixteDouble.min} € – {prices.mixteDouble.max} €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5;">{content.marketDataText}</p>
+
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 35px; margin-bottom: 15px;">
+            Aides MaPrimeRénov' 2026 pour le PVC à {commune.nom}
+          </h2>
+          <p>
+            {content.conseilAides} Le remplacement d'une menuiserie simple vitrage par du PVC double vitrage fait généralement progresser le logement d'une à deux classes énergétiques sur son diagnostic DPE. {content.realEstateInsight}
+          </p>
+
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 35px; margin-bottom: 15px;">
+            Réglementations locales (ABF / PLU) et climat à {commune.nom}
+          </h2>
+          <p>
+            {content.abfRegulations}
+          </p>
+          <p>
+            {content.windExposureContext}
+          </p>
+
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 30px; padding-top: 15px; border-top: 1px solid var(--border-color); line-height: 1.5; font-style: italic;">
+            {content.sourcesCitation} Dernière mise à jour : Juin 2026.
+          </p>
+
+          <!-- In-content dynamic guide links (SEO) -->
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 40px; margin-bottom: 15px;">
+            Ressources et Guides utiles pour votre chantier
+          </h2>
+          <div style="display: grid; grid-template-columns: 1fr; gap: 12px;">
+            {content.guideLinks.map(g => (
+              <a href={g.href} style="display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--primary-light); border-radius: var(--radius-sm); border: 1px solid var(--border-color); text-decoration: none; transition: transform 0.15s ease;">
+                <span style="font-size: 14px; font-weight: 700; color: var(--primary); font-family: var(--font-heading);">{g.label}</span>
+                <span style="font-size: 12.5px; color: var(--text-muted); margin-left: auto;">{g.desc}</span>
+              </a>
+            ))}
+          </div>
+
+          <!-- OpenStreetMap/Google Maps localized wrapper -->
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 45px; margin-bottom: 15px;">
+            Artisans PVC intervenant sur {commune.nom} et sa région
+          </h2>
+          <p>
+            Nos entreprises de menuiserie spécialisées en PVC et agréées RGE couvrent l'intégralité du territoire de {commune.nom} et sa périphérie.
+          </p>
+          <CityMap cityName={commune.nom} zip={commune.codePostal} />
+
+          <!-- FAQ Accordion -->
+          <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 850; color: var(--primary); margin-top: 45px; margin-bottom: 20px;">
+            FAQ : Fenêtres PVC à {commune.nom}
+          </h2>
+          <div class="faq-accordion" style="display: flex; flex-direction: column; gap: 15px;">
+            {content.faqItems.map((faq, idx) => (
+              <details style="background: white; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 15px 20px;" open={idx === 0}>
+                <summary style="font-family: var(--font-heading); font-weight: 800; color: var(--primary); cursor: pointer; font-size: 15.5px; display: flex; justify-content: space-between; align-items: center; list-style: none;">
+                  <span>{faq.question}</span>
+                  <span style="color: var(--secondary); font-weight: bold;">▼</span>
+                </summary>
+                <p style="margin-top: 12px; margin-bottom: 0; font-size: 14.5px; line-height: 1.55; color: var(--text-muted);">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+
+        </div>
+
+        <!-- Sidebar / Navigation widget -->
+        <aside class="city-sidebar" style="display: flex; flex-direction: column; gap: 30px;">
+          
+          <!-- Local Info Widget -->
+          <div class="sidebar-widget" style="background: var(--card-bg); padding: 25px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <h3 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">
+              📍 Fiche Locale : {commune.nom}
+            </h3>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; color: var(--text);">
+              <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--primary-light); padding-bottom: 8px;">
+                <span>Code Postal</span>
+                <strong>{commune.codePostal}</strong>
+              </li>
+              <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--primary-light); padding-bottom: 8px;">
+                <span>Logements recensés</span>
+                <strong>{commune.logements?.toLocaleString('fr-FR')}</strong>
+              </li>
+              <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--primary-light); padding-bottom: 8px;">
+                <span>Nombre d'artisans RGE</span>
+                <strong>{commune.menuisiersRGE} actifs</strong>
+              </li>
+              <li style="display: flex; justify-content: space-between;">
+                <span>Mistral / Vent</span>
+                <strong style="color: var(--secondary);">{commune.windExposure}</strong>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dynamic links page types (main vs pvc vs rge) -->
+          <div class="sidebar-widget" style="background: var(--card-bg); padding: 25px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <h3 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">
+              📂 Offres Spécialisées
+            </h3>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px;">
+              <li>
+                🔍 <a href={`/changement-fenetre-${commune.slug}/`} style="color: var(--secondary); font-weight: 700; text-decoration: none;">Pose de Fenêtres à {commune.nom} (Général)</a>
+              </li>
+              <li>
+                🔍 <a href={`/menuisier-rge-${commune.slug}/`} style="color: var(--secondary); font-weight: 700; text-decoration: none;">Trouver un Menuisier RGE à {commune.nom}</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Official Links -->
+          <div class="sidebar-widget" style="background: var(--card-bg); padding: 25px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <h3 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">
+              🔗 Liens Importants
+            </h3>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px; font-size: 12.5px;">
+              {content.externalLinks.map(link => (
+                <li>
+                  <a href={link.url} target="_blank" rel="noopener noreferrer" style="color: var(--secondary); font-weight: 700; text-decoration: none; display: block; margin-bottom: 3px;">
+                    {link.label} &rarr;
+                  </a>
+                  <span style="color: var(--text-muted); line-height: 1.35; display: block;">{link.description}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Localized Proximity Links (SEO Interlinking) -->
+          <div class="sidebar-widget" style="background: var(--card-bg); padding: 25px; border-radius: var(--radius-md); border: 1.5px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <h3 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--primary-light); padding-bottom: 8px;">
+              📍 Secteurs proches (13)
+            </h3>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+              {nearbyCommunes.map((c) => (
+                <li>
+                  <a href={`/fenetre-pvc-${c.slug}/`} style="color: var(--text); text-decoration: none; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f3f4f6; padding-bottom: 6px;">
+                    <span>{c.nom} <span style="font-size: 11px; color: var(--text-muted);">({c.codePostal})</span></span>
+                    <span style="color: var(--accent); font-weight: bold;">&rarr;</span>
+                  </a>
+                  <div style="font-size: 10px; display: flex; gap: 5px; margin-top: 2px;">
+                    <a href={`/changement-fenetre-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;" title={`Changement Fenêtres ${c.nom}`}>menuiserie</a> · 
+                    <a href={`/menuisier-rge-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;" title={`Menuisier RGE ${c.nom}`}>RGE</a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .waves-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M0 30 Q15 20 30 30 T60 30' fill='none' stroke='%23bae6fd' stroke-width='1.5' stroke-opacity='0.05'/%3E%3C/svg%3E");
+    z-index: 1;
+  }
+  
+  @media (max-width: 992px) {
+    .hero-columns {
+      grid-template-columns: 1fr !important;
+      gap: 30px !important;
+    }
+    .two-column-layout {
+      grid-template-columns: 1fr !important;
+      gap: 35px !important;
+    }
+  }
+
+  /* Rich text style details */
+  .rich-text :global(h2) {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 35px;
+    margin-bottom: 15px;
+    border-bottom: 1.5px solid var(--border-color);
+    padding-bottom: 8px;
+  }
+  .rich-text :global(p) {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  
+  /* Details summary dropdown styles */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details summary:hover {
+    color: var(--secondary) !important;
+  }
+  
+  @media (max-width: 768px) {
+    .key-features-list {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+    .city-hero h1 {
+      font-size: 26px !important;
+    }
+    .city-hero {
+      padding: 40px 0 50px !important;
+    }
+  }
+</style>

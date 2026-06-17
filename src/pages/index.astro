@@ -1,0 +1,283 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import config from '../data/config.json';
+import communes from '../data/communes.json';
+import { getCollection } from 'astro:content';
+
+const title = `Changement de Fenêtres Bouches-du-Rhône (13) | Menuisiers RGE 2026`;
+const description = `Installation et remplacement de fenêtres (PVC, aluminium, bois, mixte), baies vitrées et volets dans les Bouches-du-Rhône (13). Recevez 3 devis gratuits d'artisans RGE locaux.`;
+
+// Top communes for SEO linking (Marseille, Aix, Aubagne, etc.)
+const popularCommunes = communes.filter(c => c.population > 20000).slice(0, 12);
+
+// Fetch guides
+const guides = await getCollection('guides');
+const recentGuides = guides.slice(0, 3);
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+  />
+
+  <!-- Hero Section with lead form -->
+  <Hero />
+
+  <!-- Intro & Key Values Section -->
+  <section style="padding: 70px 0; background-color: var(--card-bg);">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Pourquoi changer vos fenêtres dans les Bouches-du-Rhône (13) ?
+        </h2>
+        <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+          Le climat méditerranéen caractérisé par des étés caniculaires et les assauts répétés du mistral à plus de 100 km/h impose des menuiseries performantes. Le remplacement de vitrages vétustes est le moyen le plus efficace pour réduire votre consommation énergétique et valoriser votre patrimoine.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+        <div style="background: var(--bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-sm); transition: var(--transition);">
+          <span style="font-size: 36px; display: block; margin-bottom: 15px;">☀️</span>
+          <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Protection Thermique Été/Hiver</h3>
+          <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.5;">
+            Jusqu'à 30% d'économies de climatisation en été sous le soleil de Marseille, Aix ou Aubagne, et une barrière efficace contre le gel hivernal provençal.
+          </p>
+        </div>
+
+        <div style="background: var(--bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-sm); transition: var(--transition);">
+          <span style="font-size: 36px; display: block; margin-bottom: 15px;">💨</span>
+          <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Résistance au Mistral (Classement AEV)</h3>
+          <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.5;">
+            Des fenêtres étanches certifiées AEV (Air, Eau, Vent) pour empêcher les sifflements et infiltrations d'air même en cas de tempête violente dans la vallée du Rhône.
+          </p>
+        </div>
+
+        <div style="background: var(--bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 30px; box-shadow: var(--shadow-sm); transition: var(--transition);">
+          <span style="font-size: 36px; display: block; margin-bottom: 15px;">💰</span>
+          <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 10px;">Aides de l'État 2026 Simplifiées</h3>
+          <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.5;">
+            Bénéficiez du taux de TVA réduit à 5,5% et des subventions nationales MaPrimeRénov' de l'ANAH. Nos artisans partenaires s'occupent de toutes vos démarches.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Materials Selector Grid -->
+  <section style="padding: 70px 0; background-color: var(--bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Quel matériau choisir pour vos fenêtres dans le 13 ?
+        </h2>
+        <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+          Le choix du matériau dépend de vos exigences en isolation, de votre budget, et des règles d'urbanisme locales (ABF).
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;">
+        <!-- PVC -->
+        <div style="background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 25px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span>🤍</span> PVC Double Vitrage
+            </h3>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">
+              Le meilleur rapport qualité/prix thermique. Sans entretien, il offre d'excellentes performances d'isolation Uw et résiste très bien à l'air marin salin du littoral.
+            </p>
+          </div>
+          <a href="/guide-choix-fenetre/" style="font-size: 13.5px; color: var(--secondary); font-weight: 700;">En savoir plus &rarr;</a>
+        </div>
+
+        <!-- ALU -->
+        <div style="background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 25px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span>🩶</span> Aluminium
+            </h3>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">
+              Le choix esthétique et moderne. Profilés ultra-fins pour un maximum de luminosité naturelle. Recommandé pour les grandes baies coulissantes et ouvertures à rupture de pont thermique.
+            </p>
+          </div>
+          <a href="/guide-choix-fenetre/" style="font-size: 13.5px; color: var(--secondary); font-weight: 700;">En savoir plus &rarr;</a>
+        </div>
+
+        <!-- BOIS -->
+        <div style="background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 25px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span>🤎</span> Bois Traditionnel
+            </h3>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">
+              Authenticité provençale et noblesse du matériau. Requis par les Architectes des Bâtiments de France (ABF) dans les centres historiques d'Aix-en-Provence ou d'Arles.
+            </p>
+          </div>
+          <a href="/guide-choix-fenetre/" style="font-size: 13.5px; color: var(--secondary); font-weight: 700;">En savoir plus &rarr;</a>
+        </div>
+
+        <!-- MIXTE -->
+        <div style="background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); padding: 25px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span>💙</span> Mixte Bois-Alu
+            </h3>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">
+              Performances et finitions haut de gamme. Intérieur en bois chaleureux et extérieur en aluminium résistant sans entretien. Une solution d'isolation thermique d'exception.
+            </p>
+          </div>
+          <a href="/guide-choix-fenetre/" style="font-size: 13.5px; color: var(--secondary); font-weight: 700;">En savoir plus &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Table Section -->
+  <section style="padding: 70px 0; background-color: var(--card-bg);">
+    <div class="container" style="max-width: 900px;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Tarifs Moyens Changement Fenêtres (Pose incluse) — 2026
+        </h2>
+        <p style="font-size: 16px; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+          Voici une estimation des prix constatés dans les Bouches-du-Rhône pour l'installation de fenêtres neuves double vitrage standard.
+        </p>
+      </div>
+
+      <div class="table-scroll-wrapper" style="border: 1.5px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+        <table class="data-table" style="width: 100%; margin: 0;">
+          <thead>
+            <tr>
+              <th style="padding: 15px 20px;">Type de Menuiserie</th>
+              <th style="padding: 15px 20px;">Descriptif standard</th>
+              <th style="padding: 15px 20px; text-align: right;">Prix moyen posé TTC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre PVC double vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Standard, 2 vantaux, oscillo-battant</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">450 - 900 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre aluminium double vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Profilés fins, rupture de pont thermique</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">700 - 1 400 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre bois double vitrage</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Pin ou chêne local, esthétique provençale</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">600 - 1 200 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre mixte bois-alu</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Intérieur bois, extérieur alu thermolaqué</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">900 - 1 800 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Baie vitrée coulissante alu</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">2 vantaux coulissants (220 x 240 cm)</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">1 800 - 3 500 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Fenêtre de toit (Velux)</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Format standard, vitrage confort</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">800 - 1 600 €</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px 20px; font-weight: 600;">Volet roulant motorisé alu</td>
+              <td style="padding: 15px 20px; color: var(--text-muted);">Lames isolées, télécommande radio</td>
+              <td style="padding: 15px 20px; text-align: right; font-weight: 700; color: var(--primary); font-family: var(--font-mono);">350 - 800 €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-top: 15px; text-align: center;">
+        * Ces prix sont indicatifs et dépendent de la complexité de pose (rénovation ou dépose totale) et de la taille des menuiseries.
+      </p>
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="/tarifs/" class="contact-btn" style="text-decoration: none; display: inline-block;">
+          🧮 Consulter tous les tarifs détaillés
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides & Articles Section -->
+  <section style="padding: 70px 0; background-color: var(--bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Conseils de Menuisiers &amp; Guides Rénovation
+        </h2>
+        <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+          Retrouvez nos dossiers d'experts pour réussir vos travaux, choisir le bon double vitrage et monter vos demandes de subventions d'État en Bouches-du-Rhône.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+        {recentGuides.map((guide) => (
+          <article style="background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+            <div style="padding: 24px;">
+              <span style="font-size: 12px; font-weight: bold; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.5px;">Dossier Conseil</span>
+              <h3 style="font-family: var(--font-heading); font-size: 20px; font-weight: 800; color: var(--primary); margin: 8px 0 12px; line-height: 1.3;">
+                {guide.data.title}
+              </h3>
+              <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">
+                {guide.data.description}
+              </p>
+            </div>
+            <div style="padding: 18px 24px; border-top: 1px solid var(--primary-light); background: #fafafa; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 13px; color: var(--text-muted);">Par {guide.data.author}</span>
+              <a href={`/guides/${guide.id}/`} style="font-weight: 700; font-size: 13.5px; color: var(--accent); text-decoration: none;">Lire l'article &rarr;</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="/guides/" style="font-weight: 700; font-size: 15.5px; color: var(--primary); text-decoration: none;">
+          ⚡ Découvrir tous nos guides (8) &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- pSEO Communes Link Hub -->
+  <section style="padding: 70px 0; background-color: var(--card-bg);">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 40px;">
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          📍 Installation de fenêtres dans les principales communes du 13
+        </h2>
+        <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+          Nos menuisiers qualifiés RGE interviennent sur l'ensemble du département des Bouches-du-Rhône. Choisissez votre commune pour simuler vos aides locales :
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; margin-bottom: 40px;">
+        {popularCommunes.map((c) => (
+          <div style="border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 18px; background: var(--bg); transition: var(--transition);">
+            <a href={`/changement-fenetre-${c.slug}/`} style="font-weight: 700; font-size: 15.5px; color: var(--primary); display: flex; justify-content: space-between; text-decoration: none;">
+              <span>{c.nom}</span>
+              <span>&rarr;</span>
+            </a>
+            <div style="display: flex; gap: 8px; margin-top: 10px; font-size: 11.5px;">
+              <a href={`/fenetre-pvc-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;" title={`Fenêtre PVC ${c.nom}`}>📐 Fenêtre PVC</a> ·
+              <a href={`/menuisier-rge-${c.slug}/`} style="color: var(--text-muted); text-decoration: none;" title={`Menuisier RGE ${c.nom}`}>🛡️ Artisan RGE</a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style="text-align: center;">
+        <a href="/communes/" style="font-weight: 700; font-size: 16px; color: var(--secondary); text-decoration: none; border-bottom: 2.5px solid var(--secondary); padding-bottom: 4px;">
+          📍 Voir la liste complète des 102 communes desservies &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

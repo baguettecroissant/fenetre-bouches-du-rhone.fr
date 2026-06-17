@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import config from '../../data/config.json';
+import { getCollection } from 'astro:content';
+
+const title = `Guides & Conseils Rénovation Fenêtres | ${config.brandName}`;
+const description = `Retrouvez nos 8 dossiers complets rédigés par des menuisiers RGE des Bouches-du-Rhône : prix, aides MaPrimeRénov', choix des matériaux (PVC/Alu/Bois), vitrages et normes mistral.`;
+
+const guides = await getCollection('guides');
+const sortedGuides = [...guides].sort((a, b) => {
+  const dateA = a.data.publishDate ? new Date(a.data.publishDate).getTime() : 0;
+  const dateB = b.data.publishDate ? new Date(b.data.publishDate).getTime() : 0;
+  return dateB - dateA;
+});
+
+const breadcrumbItems = [
+  { label: "Accueil", href: "/" },
+  { label: "Guides" }
+];
+---
+
+<Layout title={title} description={description}>
+  <SchemaMarkup
+    slot="head"
+    pageUrl={Astro.url.href}
+    pageTitle={title}
+    pageDescription={description}
+    breadcrumbItems={breadcrumbItems}
+  />
+
+  <Breadcrumb items={breadcrumbItems} />
+
+  <section style="padding: 60px 0 80px; background-color: var(--bg);">
+    <div class="container">
+      <div style="text-align: center; max-width: 750px; margin: 0 auto 50px;">
+        <h1 style="font-family: var(--font-heading); font-size: 36px; font-weight: 850; color: var(--primary); margin-bottom: 15px;">
+          Guides et Conseils de Pose de Fenêtres
+        </h1>
+        <p style="font-size: 16.5px; color: var(--text-muted); line-height: 1.6;">
+          Tout ce que vous devez savoir pour votre projet de menuiserie dans les Bouches-du-Rhône (13). Prix détaillés, plafonds de subventions nationales 2026, choix de l'épaisseur de vitrage et respect du Plan Local d'Urbanisme.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+        {sortedGuides.map((guide) => (
+          <article style="background: var(--card-bg); border: 1.5px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; transition: var(--transition);" class="guide-card">
+            <div style="padding: 30px;">
+              <span style="font-size: 11px; font-weight: 800; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 12px; background: rgba(249, 115, 22, 0.08); padding: 4px 10px; border-radius: 50px;">
+                Dossier de Rénovation
+              </span>
+              <h2 style="font-family: var(--font-heading); font-size: 21px; font-weight: 800; color: var(--primary); margin: 0 0 12px 0; line-height: 1.3;">
+                <a href={`/guides/${guide.id}/`} style="color: var(--primary); text-decoration: none;">
+                  {guide.data.title}
+                </a>
+              </h2>
+              <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.5; margin: 0;">
+                {guide.data.description}
+              </p>
+            </div>
+            <div style="padding: 20px 30px; border-top: 1px solid var(--primary-light); background: #fafafa; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 12.5px; color: var(--text-muted);">Auteur : {guide.data.author}</span>
+              <a href={`/guides/${guide.id}/`} style="font-weight: 700; font-size: 14px; color: var(--accent); text-decoration: none;" class="read-link">
+                Lire la suite &rarr;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .guide-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--secondary) !important;
+    box-shadow: var(--shadow-md) !important;
+  }
+  .guide-card:hover h2 a {
+    color: var(--secondary) !important;
+  }
+  .guide-card:hover .read-link {
+    color: var(--secondary) !important;
+  }
+</style>
